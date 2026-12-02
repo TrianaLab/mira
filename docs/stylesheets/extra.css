@@ -496,8 +496,12 @@
   text-underline-offset: 0.3em;
   transition: color 0.15s, text-decoration-color 0.15s;
 }
+/* The glyph is decoration: `/ ""` keeps a screen reader from announcing
+   "greater than Quickstart". Browsers without the alt-text syntax drop that
+   declaration and keep the first one. */
 .mira-hero .mira-hero__links a::before {
   content: "> ";
+  content: "> " / "";
   color: var(--md-accent-fg-color);
   font-family: var(--md-code-font-family);
 }
