@@ -38,7 +38,12 @@ version = 2
 yanked = "deny"
 # Every entry here is a known-vulnerable dependency we are shipping anyway.
 # It needs a link, a reason, and ideally a date by which it goes away.
-ignore = []
+ignore = [
+    # chrono is unmaintained, not vulnerable, and has no fixed version. It comes
+    # in as a hard dependency of arrow-array; Mira never calls it directly.
+    # Goes away when arrow moves off chrono (or onto jiff/time).
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained, no fix; hard dep of arrow-array" },
+]
 
 [licenses]
 version = 2
