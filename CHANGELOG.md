@@ -9,6 +9,23 @@ the config keys, the `/mcp` tool set.
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependency bumps, landed as one.** arrow 60.1.0 → 60.2.0, prost and
+  prost-build 0.14.4 → 0.14.6, hyper 1.12.0 → 1.13.0, clap 4.6.7 → 4.6.10,
+  clap_complete 4.6.11 → 4.6.12, bytes 1.12.1 → 1.12.2, crc32fast 1.5.3 →
+  1.5.6, flate2 1.1.10 → 1.1.11, regex 1.13.1 → 1.13.2, yaml-rust2 0.13.0 →
+  0.13.2; svelte 5.59.2, vite 8.4.0 and vite-plugin-svelte 7.3.2 in the UI,
+  whose bundle is rebuilt to match; @changesets/cli 3.1.0, markdownlint-cli2
+  0.24.2, mkdocs-material 9.8.1 and the pinned action SHAs. Nothing in the
+  on-disk format or the query surface moves.
+
+### Security
+
+- **RUSTSEC-2026-0543 (chrono unmaintained) is ignored in `deny.toml`.** It is
+  an unmaintained notice, not a vulnerability, with no fixed version; chrono is
+  a hard dependency of arrow-array and Mira never calls it.
+
 ## [0.4.5] - 2026-11-03
 
 ### Changed

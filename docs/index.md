@@ -2,7 +2,7 @@
 # Page notes live in the front matter: an HTML comment is served to every visitor.
 #
 # `template` opts this page into the landing hero in overrides/home.html — the
-# wordmark, headline, tagline and the three buttons all live there. The <h1 hidden>
+# wordmark, headline, tagline and the calls to action all live there. The <h1 hidden>
 # below suppresses the "<h1>Home</h1>" Material injects into any page whose markdown
 # has no h1; the hero carries the real one.
 #
