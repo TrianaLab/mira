@@ -1,4 +1,4 @@
-<img src="docs/assets/mira-wordmark.svg" alt="Mira" height="64">
+<img src="docs/assets/mira-wordmark.svg" alt="Mira" height="72">
 
 [![CI](https://github.com/TrianaLab/mira/actions/workflows/ci.yml/badge.svg)](https://github.com/TrianaLab/mira/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/TrianaLab/mira?label=release&color=2D4857)](https://github.com/TrianaLab/mira/releases/latest)

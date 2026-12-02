@@ -51,15 +51,17 @@
              stem, so there is nothing for thirty units and the `a` reads as a separate
              word. The pair is kerned instead — the arm shortened, the bowl tucked under
              it — which is what the pair wants in any typeface.
-           - The `i`'s tittle is a round dot, because every other stroke in the mark ends
-             in a round cap and a square was the one hard corner that read as a different
-             typeface. It sits *outside* the skew group: skewX would shear a <circle> into
-             an ellipse. So it is placed by hand where the skew would have put it — the
-             stem's centre line, x = 102 − 11·tan 8° ≈ 100.45, at y=11 — r=8 to match the
-             16-unit stroke, three units clear of the stem's cap (y=22) as the square was.
-             It needs no mask: the topmost scanline is at y=32, below the dot. #}
+           - The `i`'s tittle is a signal: a dot inside a ring, a source emitting, which
+             is what an OTLP endpoint is. Both are round because every other stroke ends
+             in a round cap, and the ring is the only hairline in the mark — 2.5 units
+             against 16 — so it reads as a pulse rather than as a second letter. They sit
+             *outside* the skew group: skewX would shear a <circle> into an ellipse. So
+             they are placed by hand where the skew would have put them — the stem's
+             centre line, x = 102 − 6·tan 8° ≈ 101.16, at y=6 — and the ring's outer
+             edge (y≈18.3) stays clear of the stem's cap (y=22). The viewBox starts at
+             y=−7 for the ring's top. No mask: the topmost scanline is at y=32. #}
         <svg class="mira-hero__wordmark" xmlns="http://www.w3.org/2000/svg"
-             viewBox="-10.4 3 204.4 85" role="img" aria-label="Mira">
+             viewBox="-10.4 -7 204.4 95" role="img" aria-label="Mira">
           <mask id="mira-hero-scanlines">
             <rect x="-80" y="-40" width="600" height="220" fill="#fff"/>
             <g fill="#000">
@@ -74,7 +76,8 @@
                   fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"
                   stroke-linejoin="round"/>
           </g>
-          <circle cx="100.45" cy="11" r="8" fill="currentColor"/>
+          <circle cx="101.157" cy="6" r="5.5" fill="currentColor"/>
+          <circle cx="101.157" cy="6" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/>
         </svg>
         {# The categorising noun, and the only place above the fold that carries one.
            "Storage engine", not "observability platform": there is no agent, no
