@@ -2,7 +2,7 @@
 
 {# Landing hero. Rendered only for pages carrying `template: home.html` metadata, which
    today is docs/index.md alone. It sits in the tabs block, so the page's markdown renders
-   below it as usual. Copy lives here — headline, tagline, the three calls to action and
+   below it as usual. Copy lives here — headline, tagline, the four calls to action and
    the chart's numbers. Styles are the `.mira-hero__*` and `.mira-chart__*` blocks in
    docs/stylesheets/extra.css.
 
@@ -51,9 +51,13 @@
              stem, so there is nothing for thirty units and the `a` reads as a separate
              word. The pair is kerned instead — the arm shortened, the bowl tucked under
              it — which is what the pair wants in any typeface.
-           - The `i`'s tittle is a square, not the round dot the rest of the letterforms
-             imply. It is the block cursor: the same shape as .mira-hero__caret at the end
-             of the headline, and the only hard corner in the mark. #}
+           - The `i`'s tittle is a round dot, because every other stroke in the mark ends
+             in a round cap and a square was the one hard corner that read as a different
+             typeface. It sits *outside* the skew group: skewX would shear a <circle> into
+             an ellipse. So it is placed by hand where the skew would have put it — the
+             stem's centre line, x = 102 − 11·tan 8° ≈ 100.45, at y=11 — r=8 to match the
+             16-unit stroke, three units clear of the stem's cap (y=22) as the square was.
+             It needs no mask: the topmost scanline is at y=32, below the dot. #}
         <svg class="mira-hero__wordmark" xmlns="http://www.w3.org/2000/svg"
              viewBox="-10.4 3 204.4 85" role="img" aria-label="Mira">
           <mask id="mira-hero-scanlines">
@@ -69,8 +73,8 @@
             <path d="M10 80V46Q10 30 17 30H37Q44 30 44 46V80M44 46Q44 30 51 30H71Q78 30 78 46V80M102 80V30M128 80V46Q128 30 135 30H145M189 30V80M189 30A29.24 25 0 1 0 189 80"
                   fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"
                   stroke-linejoin="round"/>
-            <rect x="94" y="3" width="16" height="16" fill="currentColor"/>
           </g>
+          <circle cx="100.45" cy="11" r="8" fill="currentColor"/>
         </svg>
         {# The categorising noun, and the only place above the fold that carries one.
            "Storage engine", not "observability platform": there is no agent, no
@@ -107,13 +111,20 @@
            answers a real Mira gave. The label says "recorded", and the page itself says
            it again in a banner, because a demo that implies it is measuring something it
            is not gets found out in one click. "See it work" is the page of captures from
-           `make demo`; "Quickstart" is for the reader already convinced. #}
+           `make demo`; "Quickstart" is for the reader already convinced.
+
+           Two keys and two links, not four keys. Four equal buttons wrapped onto a second
+           row at every width and asked the reader to rank them; the two that are for the
+           already-convinced reader drop to a quieter terminal-prompt link row, so the eye
+           has one thing to press and one thing to watch. #}
         <div class="mira-hero__actions">
           <a href="{{ 'play/' | url }}" class="md-button md-button--primary">Open the UI (recorded)</a>
           <a href="{{ 'demo/' | url }}" class="md-button">See it work</a>
-          <a href="{{ 'quickstart/' | url }}" class="md-button">Quickstart</a>
-          <a href="{{ 'agents/' | url }}" class="md-button">Connect an agent</a>
         </div>
+        <p class="mira-hero__links">
+          <a href="{{ 'quickstart/' | url }}">Quickstart</a>
+          <a href="{{ 'agents/' | url }}">Connect an agent</a>
+        </p>
         {# Numbers above the fold, because each is unusual enough to be the reason
            someone keeps reading. The binary size is checked by `make drift` against the
            actual artifact — this file is in its `BINARY_SIZE_SITES`, which it was not

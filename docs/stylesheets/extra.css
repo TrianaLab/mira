@@ -200,13 +200,28 @@
   color: #fff;
 }
 .md-typeset .md-button--primary:hover,
-.md-typeset .md-button--primary:focus {
+.md-typeset .md-button--primary:focus-visible {
   background-color: var(--mira-rust-darker);
   border-color: var(--mira-rust-darker);
   color: #fff;
 }
 [data-md-color-scheme="slate"] .md-typeset .md-button--primary {
   color: var(--mira-surface);
+}
+
+/* ---- Focus ----------------------------------------------------------------
+   One visible ring for every keyboard stop, in the accent, square like
+   everything else. Material's own focus treatment varies by element — a
+   colour change on a link, a background swap on a button — and a colour
+   change alone is not a focus indicator. `:focus-visible`, so a mouse click
+   does not leave a ring behind. */
+.md-typeset a:focus-visible,
+.md-typeset .md-button:focus-visible,
+.md-header a:focus-visible,
+.md-tabs__link:focus-visible,
+.md-nav__link:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
 }
 
 /* ---- Admonitions, details, tables ----------------------------------------
@@ -224,6 +239,65 @@
 }
 .md-typeset table:not([class]) th {
   border-bottom: 2px solid var(--md-default-fg-color--lightest);
+}
+
+/* ---- The home page's "Why you would use it" ----------------------------
+   Six claims of the same weight in a two-column table with an empty header
+   row: on a phone the left column squeezes each headline onto three lines, and
+   on a desktop it reads as a spec sheet. As cards it is six objects to scan.
+   The markdown stays a table — still one in the page source, the search index
+   and a no-CSS view — and the anchor is the heading's own id, so no other
+   table on the site is touched. Material wraps tables in
+   `.md-typeset__scrollwrap` from JavaScript, so both shapes are matched. */
+.md-typeset #why-you-would-use-it + table,
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap table {
+  display: block;
+  border: 0;
+  box-shadow: none;
+  background: none;
+  font-size: 0.72rem;
+}
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap,
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap .md-typeset__table {
+  display: block;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.md-typeset #why-you-would-use-it + table thead,
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap thead {
+  display: none;
+}
+.md-typeset #why-you-would-use-it + table tbody,
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.9rem;
+  margin: 1.2rem 0 0;
+}
+.md-typeset #why-you-would-use-it + table tr,
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap tr {
+  display: block;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-top: var(--mira-px) solid var(--md-accent-fg-color);
+  box-shadow: var(--mira-px) var(--mira-px) 0 var(--mira-shadow);
+  background: var(--md-default-bg-color);
+}
+.md-typeset #why-you-would-use-it + table td,
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap td {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 1.55;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset #why-you-would-use-it + table td:first-child,
+.md-typeset #why-you-would-use-it + .md-typeset__scrollwrap td:first-child {
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color);
 }
 
 /* ---- Code -----------------------------------------------------------------
@@ -281,17 +355,19 @@
   pointer-events: none;
   z-index: 0;
 }
+/* Behind the wordmark, not above it: once the hero is a full screen tall the
+   copy is centred and a glow pinned to the top edge floats in empty space. */
 .mira-hero__glow {
   position: absolute;
-  top: -12rem;
-  left: 18%;
+  top: calc(50% - 26rem);
+  left: 22%;
   width: 46rem;
   max-width: 130vw;
   height: 34rem;
   transform: translateX(-50%);
   background: radial-gradient(
     closest-side,
-    rgba(247, 76, 0, 0.2),
+    rgba(247, 76, 0, 0.13),
     rgba(247, 76, 0, 0) 70%
   );
   pointer-events: none;
@@ -300,7 +376,7 @@
 [data-md-color-scheme="slate"] .mira-hero__glow {
   background: radial-gradient(
     closest-side,
-    rgba(247, 76, 0, 0.26),
+    rgba(247, 76, 0, 0.18),
     rgba(247, 76, 0, 0) 70%
   );
 }
@@ -320,6 +396,21 @@
   .mira-hero__inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
+  }
+}
+/* A phone has no second column to balance, so the desktop air above the
+   wordmark is just distance between the header and the headline. */
+@media screen and (max-width: 30em) {
+  .mira-hero {
+    padding: 2rem 0.8rem 2.25rem;
+  }
+  .mira-hero .mira-hero__tagline {
+    font-size: 0.92rem;
+  }
+  /* Material's 2em side padding puts the two keys on two rows at 390px; the
+     pair belongs on one. */
+  .mira-hero .md-button {
+    padding: 0.55em 1.1em;
   }
 }
 .mira-hero__wordmark {
@@ -352,7 +443,7 @@
 .mira-hero .mira-hero__title {
   margin: 0;
   max-width: 16ch;
-  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.02em;
@@ -375,7 +466,9 @@
   max-width: 34rem;
   font-size: 1.02rem;
   line-height: 1.6;
-  color: var(--md-default-fg-color--light);
+  /* Between --light and full ink. --light is 54% and this is the sentence that
+     says what the thing is for; the headline above already owns full ink. */
+  color: color-mix(in srgb, var(--md-default-fg-color) 78%, transparent);
   animation: mira-fade-up 0.6s ease 0.24s both;
 }
 .mira-hero__actions {
@@ -384,6 +477,34 @@
   gap: 0.75rem;
   flex-wrap: wrap;
   animation: mira-fade-up 0.6s ease 0.32s both;
+}
+/* The quieter half of the calls to action: a prompt glyph and an underline that
+   arrives on hover, so the two links read as commands rather than as two more
+   buttons that lost a fight. */
+.mira-hero .mira-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 1rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  animation: mira-fade-up 0.6s ease 0.36s both;
+}
+.mira-hero .mira-hero__links a {
+  color: var(--md-default-fg-color);
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 0.3em;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.mira-hero .mira-hero__links a::before {
+  content: "> ";
+  color: var(--md-accent-fg-color);
+  font-family: var(--md-code-font-family);
+}
+.mira-hero .mira-hero__links a:hover,
+.mira-hero .mira-hero__links a:focus-visible {
+  color: var(--md-accent-fg-color);
+  text-decoration-color: currentColor;
 }
 .mira-hero .mira-hero__note {
   margin: 1.1rem 0 0;
@@ -398,14 +519,14 @@
   color: var(--md-default-fg-color);
 }
 .mira-hero .md-button:hover,
-.mira-hero .md-button:focus {
+.mira-hero .md-button:focus-visible {
   background-color: var(--mira-rust-darker);
   border-color: var(--mira-rust-darker);
   color: #fff;
 }
 .mira-hero .md-button--primary,
 .mira-hero .md-button--primary:hover,
-.mira-hero .md-button--primary:focus {
+.mira-hero .md-button--primary:focus-visible {
   color: #fff;
 }
 
@@ -675,6 +796,9 @@
   }
 }
 
+/* `.md-typeset .mira-chart`, not `.mira-chart`: the rule that starts the
+   chart's animation is two classes deep, so the bare class lost and the panel
+   faded in for readers who asked for no motion. */
 @media (prefers-reduced-motion: reduce) {
   .mira-hero,
   .mira-hero__wordmark,
@@ -684,7 +808,8 @@
   .mira-hero .mira-hero__tagline,
   .mira-hero .mira-hero__note,
   .mira-hero__actions,
-  .mira-chart,
+  .mira-hero .mira-hero__links,
+  .md-typeset .mira-chart,
   .mira-chart__fill {
     animation: none;
   }
