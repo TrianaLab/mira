@@ -163,7 +163,7 @@ jobs:
       # --workspace` on the root manifest cannot reach a nested workspace — so
       # this leg needs the same tool the `coverage` leg does, for a different
       # tree and a different floor.
-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
+      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           tool: cargo-llvm-cov
       # fmt, clippy, the unit tests, the coverage floor, and the CRD drift gate
@@ -178,7 +178,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -201,7 +201,7 @@ jobs:
         with:
           env-vars: ImageOS
           key: coverage
-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
+      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           tool: cargo-llvm-cov
       # The ratchet lives in the Makefile (COVERAGE_MIN), not here, so raising
@@ -215,7 +215,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
+      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           # cargo-vet is pinned because the version that writes
           # supply-chain/imports.lock has to be the version that reads it:
@@ -273,7 +273,7 @@ jobs:
       # for the reason every other check here is — it gets fmt, clippy and
       # tests, and a check nobody can test is a check that quietly stops
       # matching.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -377,7 +377,7 @@ jobs:
         with:
           env-vars: ImageOS
           key: release-dry-run
-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
+      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with:
           tool: cargo-cyclonedx@0.5.9
       # Both halves of the release, run on every code PR: `make dist` is the
